@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Boardroom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="header-icon">&#127970;</div>
+      <h1>AI Boardroom</h1>
+    </div>
+    <p>Meerdere AI's bespreken jouw vraag</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Question Form -->
+    <section class="question-section">
+      <label for="question-input">Jouw vraag</label>
+      <form id="question-form">
+        <div class="input-row">
+          <textarea
+            id="question-input"
+            placeholder="Stel je vraag aan de boardroom..."
+            rows="3"
+            required
+          ></textarea>
+          <button type="submit" id="submit-btn">
+            <div class="spinner"></div>
+            <span class="btn-text">&#9654; Stel vraag</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Phase Indicator -->
+    <div class="phase-indicator hidden" id="phase-indicator">
+      <span class="phase-label">Fase</span>
+      <div class="phase-steps">
+        <div class="phase-step" id="phase-step-1" data-phase="1">
+          <span class="step-dot"></span>
+          Openingsstatements
+        </div>
+        <div class="phase-connector"></div>
+        <div class="phase-step" id="phase-step-2" data-phase="2">
+          <span class="step-dot"></span>
+          Discussie Ronde
+        </div>
+        <div class="phase-connector"></div>
+        <div class="phase-step" id="phase-step-3" data-phase="3">
+          <span class="step-dot"></span>
+          Synthese
+        </div>
+      </div>
+      <span class="phase-status-text" id="phase-status-text"></span>
+    </div>
+
+    <!-- Boardroom -->
+    <div class="boardroom" id="boardroom">
+
+      <!-- Grok Card -->
+      <div class="agent-card grok" id="grok-card">
+        <div class="agent-header">
+          <div class="agent-avatar">G</div>
+          <div class="agent-info">
+            <div class="agent-name">Grok</div>
+            <div class="agent-status" id="grok-status">Wacht op vraag...</div>
+          </div>
+          <div class="speaking-indicator" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="agent-messages" id="grok-messages">
+          <div class="empty-state" id="grok-empty">
+            <div class="empty-state-icon">&#129302;</div>
+            <div>Grok staat klaar om te antwoorden</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gemini Card -->
+      <div class="agent-card gemini" id="gemini-card">
+        <div class="agent-header">
+          <div class="agent-avatar">&#10022;</div>
+          <div class="agent-info">
+            <div class="agent-name">Gemini</div>
+            <div class="agent-status" id="gemini-status">Wacht op vraag...</div>
+          </div>
+          <div class="speaking-indicator" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="agent-messages" id="gemini-messages">
+          <div class="empty-state" id="gemini-empty">
+            <div class="empty-state-icon">&#10024;</div>
+            <div>Gemini staat klaar om te antwoorden</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar" id="status-bar" style="display:none;"></div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
